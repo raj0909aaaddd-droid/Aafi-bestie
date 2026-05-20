@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Aafi 💜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lato:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(180,140,200,0.4); border-radius: 10px; }
+
+    body {
+      background: linear-gradient(160deg, #fdf0f8 0%, #f0eaff 25%, #e8f0ff 50%, #fff0f5 75%, #f5f0ff 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Lato', sans-serif;
+    }
+
+    /* ── Glow orbs ──────────────────────────────── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      animation: drift linear infinite;
+    }
+    @keyframes drift {
+      0%   { transform: translate(0px, 0px); }
+      25%  { transform: translate(20px, -30px); }
+      50%  { transform: translate(-15px, -50px); }
+      75%  { transform: translate(25px, -20px); }
+      100% { transform: translate(0px, 0px); }
+    }
+
+    /* ── Particles ──────────────────────────────── */
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatParticle ease-in-out infinite;
+    }
+    @keyframes floatParticle {
+      0%,100% { transform: translateY(0) translateX(0) scale(1);   opacity: 0.2; }
+      33%      { transform: translateY(-40px) translateX(15px) scale(1.3); opacity: 0.6; }
+      66%      { transform: translateY(-20px) translateX(-10px) scale(1.1); opacity: 0.4; }
+    }
+
+    /* ── Scroll reveal ──────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.9s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 1s ease-out, transform 1s ease-out;
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+    /* ── Layout helpers ─────────────────────────── */
+    .z10 { position: relative; z-index: 10; }
+    .center { text-align: center; }
+    .max-600  { max-width: 600px;  margin: 0 auto; }
+    .max-800  { max-width: 800px;  margin: 0 auto; }
+    .max-1000 { max-width: 1000px; margin: 0 auto; }
+
+    section { padding: 6rem 1.5rem; }
+
+    /* ── HERO ───────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+    #hero-inner {
+      max-width: 700px;
+      will-change: transform;
+    }
+    .hero-eyebrow {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: 0.8rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #b090c0;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(5rem, 15vw, 11rem);
+      line-height: 1.1;
+      color: #7a4a90;
+      text-shadow: 0 0 60px rgba(180,100,220,0.25), 0 4px 20px rgba(150,80,180,0.15);
+      letter-spacing: 0.02em;
+      opacity: 0;
+      animation: fadeUp 1.4s 0.6s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    .hero-divider {
+      height: 1px;
+      width: 120px;
+      background: linear-gradient(90deg, transparent, #c890e0, transparent);
+      margin: 2rem auto;
+      transform: scaleX(0);
+      animation: scaleDivider 1.2s 1.2s forwards;
+    }
+    @keyframes scaleDivider {
+      to { transform: scaleX(1); }
+    }
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 3.5vw, 1.9rem);
+      color: #8a6a9a;
+      line-height: 1.75;
+      font-style: italic;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 1.2s 1.4s ease-out forwards;
+    }
+    .hero-sub span { color: #b090c0; }
+    .scroll-hint {
+      margin-top: 4rem;
+      opacity: 0;
+      animation: fadeIn 2s 2.2s forwards;
+    }
+    .scroll-arrow {
+      color: #c0a0d0;
+      font-size: 1.5rem;
+      animation: bounce 2.5s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(10px); }
+    }
+    .scroll-hint p {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #c0a0d0;
+      margin-top: 0.5rem;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* ── GLASS CARD (letter) ────────────────────── */
+    .glass-card {
+      background: rgba(255,255,255,0.22);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.5);
+      box-shadow: 0 20px 80px rgba(180,140,210,0.12), inset 0 1px 0 rgba(255,255,255,0.7);
+      border-radius: 1.5rem;
+      padding: 3rem 3.5rem;
+    }
+    @media(max-width:640px) { .glass-card { padding: 2rem 1.5rem; } }
+
+    .label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #c090d0;
+      margin-bottom: 2rem;
+      display: block;
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      color: #6a507a;
+      line-height: 2;
+      font-weight: 400;
+    }
+    .letter-body p { margin-bottom: 1.5rem; }
+    .letter-body p:last-child { margin-bottom: 0; }
+    .letter-sign {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 2rem;
+      color: #9a6aaa;
+      margin-top: 1rem;
+    }
+
+    /* ── SECTION HEADING ────────────────────────── */
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      color: #7a4a90;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    .section-heading span {
+      display: block;
+      font-style: italic;
+      color: #b090c0;
+      font-size: 0.75em;
+    }
+
+    /* ── MEMORY GRID ────────────────────────────── */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      margin-top: 0;
+    }
+    @media(min-width:640px)  { .memory-grid { grid-template-columns: 1fr 1fr; } }
+    @media(min-width:1024px) { .memory-grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+    .memory-card {
+      position: relative;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.45);
+      box-shadow: 0 8px 40px rgba(180,150,200,0.15), inset 0 1px 0 rgba(255,255,255,0.6);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      cursor: default;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.4s ease;
+    }
+    .memory-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(180,150,200,0.25), inset 0 1px 0 rgba(255,255,255,0.7);
+    }
+    .card-blob {
+      position: absolute;
+      top: -1.5rem;
+      right: -1.5rem;
+      width: 7rem;
+      height: 7rem;
+      border-radius: 50%;
+      opacity: 0.3;
+      filter: blur(24px);
+      pointer-events: none;
+    }
+    .card-emoji { font-size: 2.5rem; margin-bottom: 1rem; }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: #6b4c7a;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .card-body {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.95rem;
+      color: #7a6080;
+      line-height: 1.85;
+    }
+
+    /* ── SILENT THOUGHTS ────────────────────────── */
+    .thought {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(180,140,200,0.15);
+    }
+    .thought-emoji { font-size: 1.5rem; margin-top: 0.1rem; flex-shrink: 0; }
+    .thought-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      color: #7a5590;
+      line-height: 1.6;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── PRAYER CARD ────────────────────────────── */
+    .prayer-card {
+      background: linear-gradient(135deg,
+        rgba(248,184,228,0.25),
+        rgba(184,184,248,0.2),
+        rgba(248,220,184,0.2));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.5);
+      box-shadow: 0 20px 60px rgba(180,140,210,0.15);
+      border-radius: 1.5rem;
+      padding: 3.5rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .prayer-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(248,184,228,0.3) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .prayer-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      color: #6a507a;
+      line-height: 2.1;
+      font-style: italic;
+      position: relative;
+    }
+    .prayer-body p { margin-bottom: 1.25rem; }
+
+    /* ── CLOSING ────────────────────────────────── */
+    #closing { text-align: center; }
+    .moon-icon {
+      font-size: 3.5rem;
+      display: block;
+      margin-bottom: 2.5rem;
+      animation: rockMoon 6s ease-in-out infinite;
+    }
+    @keyframes rockMoon {
+      0%,100% { transform: rotate(0deg);  }
+      33%      { transform: rotate(5deg);  }
+      66%      { transform: rotate(-5deg); }
+    }
+    .closing-title {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(3.5rem, 10vw, 6rem);
+      color: #7a4a90;
+      line-height: 1.15;
+      margin-bottom: 2rem;
+      text-shadow: 0 0 40px rgba(180,100,220,0.2);
+    }
+    .closing-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+      color: #8a6a9a;
+      line-height: 2;
+      font-weight: 300;
+    }
+    .closing-body p { margin-bottom: 1.5rem; }
+    .closing-divider {
+      height: 1px;
+      width: 80px;
+      background: linear-gradient(90deg, transparent, #c890e0, transparent);
+      margin: 4rem auto 2rem;
+    }
+    .closing-foot {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #c0a0d0;
+    }
+
+    /* stagger delays for memory cards */
+    .memory-card:nth-child(1) { transition-delay: 0s;   }
+    .memory-card:nth-child(2) { transition-delay: 0.05s; }
+    .memory-card:nth-child(3) { transition-delay: 0.1s; }
+    .memory-card:nth-child(4) { transition-delay: 0.15s; }
+    .memory-card:nth-child(5) { transition-delay: 0.2s; }
+    .memory-card:nth-child(6) { transition-delay: 0.25s; }
+
+    /* stagger for thoughts */
+    .thought:nth-child(1) { transition-delay: 0s;   }
+    .thought:nth-child(2) { transition-delay: 0.08s; }
+    .thought:nth-child(3) { transition-delay: 0.16s; }
+    .thought:nth-child(4) { transition-delay: 0.24s; }
+    .thought:nth-child(5) { transition-delay: 0.32s; }
+    .thought:nth-child(6) { transition-delay: 0.40s; }
+    .thought:nth-child(7) { transition-delay: 0.48s; }
+
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-8 { margin-bottom: 2rem; }
+    .mb-16 { margin-bottom: 4rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ── Glow Orbs ───────────────────────────────────────────────────────── -->
+  <div class="orb" style="width:500px;height:500px;top:-100px;left:-100px;background:rgba(248,184,228,0.35);animation-duration:18s;"></div>
+  <div class="orb" style="width:400px;height:400px;top:40%;right:-80px;background:rgba(184,200,248,0.30);animation-duration:22s;animation-delay:-8s;"></div>
+  <div class="orb" style="width:350px;height:350px;bottom:10%;left:20%;background:rgba(212,184,248,0.28);animation-duration:25s;animation-delay:-14s;"></div>
+  <div class="orb" style="width:300px;height:300px;top:70%;right:30%;background:rgba(248,220,184,0.25);animation-duration:20s;animation-delay:-5s;"></div>
+
+  <!-- ── Particles ────────────────────────────────────────────────────────── -->
+  <div id="particles"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════ -->
+  <!-- HERO                                                                    -->
+  <!-- ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="hero" class="z10">
+    <div id="hero-inner">
+      <p class="hero-eyebrow">✨ a letter from the heart ✨</p>
+      <h1 class="hero-title">For Aafi</h1>
+      <div class="hero-divider"></div>
+      <p class="hero-sub">
+        There are people who don't just enter your life —<br>
+        they quietly become a part of how you breathe. 🌸<br>
+        <span>You are one of those people.</span>
+      </p>
+      <div class="scroll-hint">
+        <div class="scroll-arrow">↓</div>
+        <p>scroll slowly</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════ -->
+  <!-- OPENING LETTER                                                          -->
+  <!-- ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="z10">
+    <div class="max-600">
+      <div class="glass-card reveal">
+        <span class="label">📝 a letter i kept meaning to write</span>
+        <div class="letter-body">
+          <p>Dear Aafi, 🌙</p>
+          <p>I've started this letter a hundred times in my head. On quiet mornings when the light comes in and I think about how lucky I am. On hard evenings when everything felt wrong and your name was the first thing that made me feel less alone. I kept thinking I'd wait until I had the right words. But I don't think the right words exist for something like this — for someone like you.</p>
+          <p>So I'm just going to say it simply, the way I mean it. 💛</p>
+          <p>You have been one of the most quietly important people in my life. Not because of anything dramatic. Not because of grand gestures. But because of the small, steady way you've always just been there. The way you listen — really listen — like what I'm saying actually matters. The way you never made me feel like too much, even when I was absolutely too much.</p>
+          <p>There's a kind of friendship that doesn't need constant contact to stay alive. The kind where you can disappear into your own life for weeks, and then come back, and nothing is weird or broken — it's just you two again, picking up exactly where you left off. That's what we have. And I don't take that lightly. Not even a little bit. 🌿</p>
+          <p>You've been there during the versions of me I wasn't proud of. The confused version, the scared version, the version that didn't know which way was forward. And you never once made me feel like I had to be fixed or better or different. You just sat with me in it. That is something I will carry for the rest of my life.</p>
+          <p>I think about the times we've laughed until everything hurt — the kind of laughing that makes you forget what you were even sad about. And I think about the times when we didn't need to laugh at all, when just being near each other was enough. Both of those things feel like home to me. 🌸</p>
+          <p>I hope you know that you matter — not because of what you do for people, but because of who you are when you're just being yourself. The way your eyes light up about things you care about. The way you hold space for others so naturally, like it costs you nothing, even when I know it sometimes costs you everything.</p>
+          <p>This letter is not to say goodbye to anything. It's just to say: I see you. I'm grateful for you. And some part of me will always, always be rooting for you — in every room you walk into, in every dream you're still figuring out, in every quiet moment when you wonder if you're doing okay. ✨</p>
+          <p>You are. You really, really are.</p>
+          <p>And I love you for everything you are.</p>
+          <p class="letter-sign">With all my heart 💜</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════ -->
+  <!-- MEMORIES                                                                -->
+  <!-- ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="z10">
+    <div class="max-1000">
+      <div class="center mb-16 reveal">
+        <span class="label">🌙 feelings that live in me</span>
+        <h2 class="section-heading">
+          The memories I keep
+          <span>softly, without trying</span>
+        </h2>
+      </div>
+
+      <div class="memory-grid">
+
+        <div class="memory-card reveal">
+          <div class="card-blob" style="background:linear-gradient(135deg,#f9b8e8,#c8b8f9);"></div>
+          <div class="card-emoji">🌙</div>
+          <h3 class="card-title">The nights that felt endless</h3>
+          <p class="card-body">There were nights where everything felt too loud inside my head. And somehow, just knowing you existed somewhere out there made the silence a little softer. You never had to say anything. You just had to be you.</p>
+        </div>
+
+        <div class="memory-card reveal">
+          <div class="card-blob" style="background:linear-gradient(135deg,#f9d8b4,#f9b8d4);"></div>
+          <div class="card-emoji">☕</div>
+          <h3 class="card-title">The ordinary moments</h3>
+          <p class="card-body">Not every memory is big and golden. Some of my favorite ones are tiny. A random message you sent. A laugh that came out of nowhere. The way time would just dissolve when we were together, and neither of us noticed until it was already gone.</p>
+        </div>
+
+        <div class="memory-card reveal">
+          <div class="card-blob" style="background:linear-gradient(135deg,#d4e8f8,#d4b8f8);"></div>
+          <div class="card-emoji">🌸</div>
+          <h3 class="card-title">The comfort that needs no explanation</h3>
+          <p class="card-body">Some people take years to understand you. You didn't. You walked in and somehow already knew the quiet parts of me — the ones I usually kept tucked away. That kind of understanding is rare. You are rare.</p>
+        </div>
+
+        <div class="memory-card reveal">
+          <div class="card-blob" style="background:linear-gradient(135deg,#d4f8e8,#b8f0d8);"></div>
+          <div class="card-emoji">🕊️</div>
+          <h3 class="card-title">The safety of just being</h3>
+          <p class="card-body">With most people, I measure my words. I think before I speak. But with you, I always felt like I could just... exist. Messy and confused and unfinished. And you'd still be there. No judgment. Just warmth.</p>
+        </div>
+
+        <div class="memory-card reveal">
+          <div class="card-blob" style="background:linear-gradient(135deg,#f8e8c8,#f8c8e8);"></div>
+          <div class="card-emoji">💫</div>
+          <h3 class="card-title">The way you make things lighter</h3>
+          <p class="card-body">I don't know how you do it. You walk into a moment and something about the air shifts. Things that felt heavy feel a little easier to carry. I think that's a kind of magic that you don't even know you have.</p>
+        </div>
+
+        <div class="memory-card reveal">
+          <div class="card-blob" style="background:linear-gradient(135deg,#c8f0e8,#c8e8f8);"></div>
+          <div class="card-emoji">🌿</div>
+          <h3 class="card-title">Growing together, quietly</h3>
+          <p class="card-body">We changed. Both of us. Time did what it always does. But what didn't change is this — the thread between us. Thin sometimes, stretched across distance and silence, but never broken. Never once broken.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════ -->
+  <!-- THINGS I NEVER SAID                                                     -->
+  <!-- ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="z10">
+    <div class="max-600">
+      <div class="center mb-16 reveal">
+        <span class="label">🤍 quiet confessions</span>
+        <h2 class="section-heading">
+          Things I never quite said
+          <span style="font-size:0.7em;">but always meant</span>
+        </h2>
+      </div>
+
+      <div id="thoughts">
+        <div class="thought reveal-left">
+          <span class="thought-emoji">🤍</span>
+          <p class="thought-text">I thought of you today for no reason, and it felt like a good reason.</p>
+        </div>
+        <div class="thought reveal-left">
+          <span class="thought-emoji">🌙</span>
+          <p class="thought-text">Sometimes I wish you could hear what I think right before I fall asleep.</p>
+        </div>
+        <div class="thought reveal-left">
+          <span class="thought-emoji">🌸</span>
+          <p class="thought-text">You're the kind of person I hope I never have to miss — but I'd carry that missing forever if I had to.</p>
+        </div>
+        <div class="thought reveal-left">
+          <span class="thought-emoji">✨</span>
+          <p class="thought-text">I think the universe knew what it was doing when it gave me you.</p>
+        </div>
+        <div class="thought reveal-left">
+          <span class="thought-emoji">🕊️</span>
+          <p class="thought-text">There's a version of every good memory that has you somewhere in the background.</p>
+        </div>
+        <div class="thought reveal-left">
+          <span class="thought-emoji">💛</span>
+          <p class="thought-text">I never say it enough — but you matter. More than you know.</p>
+        </div>
+        <div class="thought reveal-left">
+          <span class="thought-emoji">🌿</span>
+          <p class="thought-text">I'm proud of you, even for things you never told me about.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════ -->
+  <!-- A SMALL PRAYER                                                          -->
+  <!-- ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="z10">
+    <div class="max-800">
+      <div class="prayer-card reveal">
+        <span class="label">🌸 a small prayer for you</span>
+        <div class="prayer-body">
+          <p>I hope life gives you mornings that feel soft. ☀️</p>
+          <p>I hope you find rest in the places you least expect it.</p>
+          <p>I hope someone looks at you the way you deserve to be looked at —<br>like you are something worth slowing down for. 💛</p>
+          <p>I hope you stop being so hard on yourself.<br>I hope you see what I see when I think of you.</p>
+          <p>And I hope — more than anything — that you're happy. 🌿<br>Genuinely, deeply, quietly happy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════ -->
+  <!-- CLOSING                                                                 -->
+  <!-- ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="closing" class="z10">
+    <div class="max-600">
+      <span class="moon-icon reveal">🌙</span>
+      <h2 class="closing-title reveal">Always yours</h2>
+      <div class="closing-body reveal">
+        <p>Distance is just a number. Time is just a number. 💫<br>
+        What we have doesn't live in proximity.<br>
+        It lives somewhere quieter than that — somewhere that doesn't need GPS or a good signal or perfect timing.</p>
+        <p>So wherever life takes you, Aafi —<br>
+        whatever rooms you end up in, whatever seasons you walk through —<br>
+        know that somewhere, someone is thinking of you 🌸<br>
+        and smiling, just because you exist.</p>
+        <p>That someone is me.<br>
+        That feeling is forever. 💜</p>
+      </div>
+      <div class="closing-divider reveal"></div>
+      <p class="closing-foot reveal">made with love ✨ for aafi</p>
+    </div>
+  </section>
+
+  <div style="height:4rem;"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════ -->
+  <!-- SCRIPTS                                                                 -->
+  <!-- ═══════════════════════════════════════════════════════════════════════ -->
+  <script>
+    // ── Generate particles ──────────────────────────────────────────────────
+    (function () {
+      const container = document.getElementById('particles');
+      const bgs = [
+        'radial-gradient(circle,#f9c8e0,#e8b4f8)',
+        'radial-gradient(circle,#c8d8f9,#b4c8f8)',
+        'radial-gradient(circle,#f8e8c8,#f9d8b4)',
+        'radial-gradient(circle,#d4f0e8,#b8e8d4)',
+        'radial-gradient(circle,#f0c8f0,#e8b4f0)',
+      ];
+      for (let i = 0; i < 22; i++) {
+        const el = document.createElement('div');
+        el.className = 'particle';
+        const size = Math.random() * 14 + 5;
+        const dur  = Math.random() * 6 + 5;
+        const del  = Math.random() * 5;
+        el.style.cssText = `
+          width:${size}px; height:${size}px;
+          left:${Math.random()*100}%;
+          top:${Math.random()*100}%;
+          background:${bgs[i%5]};
+          animation-duration:${dur}s;
+          animation-delay:${del}s;
+        `;
+        container.appendChild(el);
+      }
+    })();
+
+    // ── Scroll reveal (IntersectionObserver) ────────────────────────────────
+    (function () {
+      const opts = { threshold: 0.12 };
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            observer.unobserve(e.target);
+          }
+        });
+      }, opts);
+
+      document.querySelectorAll('.reveal, .reveal-left').forEach(el => observer.observe(el));
+    })();
+
+    // ── Hero parallax on scroll ──────────────────────────────────────────────
+    (function () {
+      const inner  = document.getElementById('hero-inner');
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        inner.style.transform = `translateY(${y * 0.2}px)`;
+        inner.style.opacity   = Math.max(0, 1 - y / 400);
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
